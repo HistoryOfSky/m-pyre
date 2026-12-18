@@ -319,6 +319,9 @@ UI_SMALL static void fm1_main(void)
 #if FELUCCA_OTA
         ed_service();                                   /* web editor SysEx */
         ota_service();                                  /* M-UPGRADE handshake */
+#if FM1_BIG_SCREEN
+        fm1bs_service();                        /* FM-1 Big Screen (fm1bs_mirror.c) */
+#endif
         if (usb.ota_req) {                              /* M-UPGRADE upgrade command */
             usb.ota_req = 0;
             panic_req = (1u << NTRK) - 1u;               /* every track (bit per track) */
